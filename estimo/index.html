@@ -26,6 +26,11 @@
     .store small { font-size:11px; opacity:.85; }
     .store b { font-size:20px; letter-spacing:.2px; }
     .store:hover { background:#111; }
+    .calcs { margin-top:22px; }
+    .calcs p { margin:0 0 10px; font-size:14px; color:#d9dce6; }
+    .calcs .row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .calc { display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:999px; border:1px solid var(--gold); color:#fff; text-decoration:none; font-size:15px; background:rgba(184,152,94,.12); }
+    .calc:hover { background:rgba(184,152,94,.28); }
     .shots { display:flex; gap:14px; justify-content:safe center; padding:32px 16px 8px; overflow-x:auto; }
     .shots img { width:200px; border-radius:16px; box-shadow:0 4px 18px rgba(20,32,61,.18); }
     main { max-width:640px; margin:0 auto; padding:24px 20px 48px; }
@@ -46,6 +51,14 @@
     <div class="stores">
       <a class="store" href="https://apps.apple.com/app/estimo-quotes-estimates/id6831534068"><small data-pl="Pobierz z">Download on the</small><b>App Store</b></a>
       <a class="store" href="https://play.google.com/store/apps/details?id=com.jgc.estimo"><small data-pl="Pobierz z">Get it on</small><b>Google Play</b></a>
+    </div>
+    <div class="calcs">
+      <p data-pl="Albo policz od razu w przeglądarce, za darmo:">Or work it out in your browser, free:</p>
+      <div class="row">
+        <a class="calc" href="paint-calculator/" data-pl-href="kalkulator-farby/" data-pl="🎨 Kalkulator farby">🎨 Paint calculator</a>
+        <a class="calc" href="tile-calculator/" data-pl-href="kalkulator-plytek/" data-pl="🧱 Kalkulator płytek">🧱 Tile calculator</a>
+        <a class="calc" href="screed-calculator/" data-pl-href="kalkulator-wylewki/" data-pl="🪣 Kalkulator wylewki">🪣 Screed calculator</a>
+      </div>
     </div>
   </section>
 
