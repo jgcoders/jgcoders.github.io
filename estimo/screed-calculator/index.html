@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screed calculator – how many bags? | Estimo</title>
+  <meta name="description" content="Free screed and concrete calculator. Enter the area and depth and get the m³, kilograms and bags (e.g. 25 kg) or the ready-mix to order.">
+  <link rel="canonical" href="https://jgcoders.github.io/estimo/screed-calculator/">
+  <link rel="alternate" hreflang="en" href="https://jgcoders.github.io/estimo/screed-calculator/">
+  <link rel="alternate" hreflang="pl" href="https://jgcoders.github.io/estimo/kalkulator-wylewki/">
+  <meta property="og:title" content="Screed calculator – how many bags? | Estimo">
+  <meta property="og:description" content="Free screed and concrete calculator. Enter the area and depth and get the m³, kilograms and bags (e.g. 25 kg) or the ready-mix to order.">
+  <meta property="og:image" content="https://jgcoders.github.io/estimo/icon.png">
+  <meta property="og:url" content="https://jgcoders.github.io/estimo/screed-calculator/">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../calc/calc.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Screed & concrete calculator", "url": "https://jgcoders.github.io/estimo/screed-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "inLanguage": "en"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many bags of screed for 20 m² at 50 mm?", "acceptedAnswer": {"@type": "Answer", "text": "20 m² × 5 cm with 5% spare is 1.05 m³. At 2000 kg/m³ that's 2100 kg, or 84 bags of 25 kg."}}, {"@type": "Question", "name": "How much concrete per m² at 100 mm?", "acceptedAnswer": {"@type": "Answer", "text": "0.1 m³ for every m² (without spare). With 5% spare, 0.105 m³."}}, {"@type": "Question", "name": "Where do I find the density or yield?", "acceptedAnswer": {"@type": "Answer", "text": "On the bag or the data sheet. If the maker gives the litres one bag makes, switch to yield."}}, {"@type": "Question", "name": "Ready-mix or bags?", "acceptedAnswer": {"@type": "Answer", "text": "For bigger floors ready-mix usually pays off. Switch the mode and the calculator tells you how many m³ to order."}}]}</script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Estimo</a>
+    <a class="lang" href="../kalkulator-wylewki/" hreflang="pl">Polski</a>
+  </div></header>
+  <main>
+    <h1>Screed calculator: how many bags do I need?</h1>
+    <p class="lead">Enter the floor area and the screed depth. The calculator works out the volume with spare and tells you the bags to buy or the ready-mix to order.</p>
+
+    <form id="calc" class="card" data-calc="screed" autocomplete="off">
+      
+      <fieldset><div class="chips">
+        <label><input type="radio" name="areaMode" value="room" checked> From the room size</label>
+        <label><input type="radio" name="areaMode" value="manual"> I know the area</label>
+      </div></fieldset>
+      <div class="grid" style="margin-top:12px" data-show="areaMode=room">
+        <label class="f">Length (m)<input name="roomLength" inputmode="decimal" value="5"></label>
+        <label class="f">Width (m)<input name="width" inputmode="decimal" value="4"></label>
+      </div>
+      <div class="grid" style="margin-top:12px" data-show="areaMode=manual">
+        <label class="f">Area (m²)<input name="area" inputmode="decimal" value="20"></label>
+      </div>
+      <div class="row">
+        <label class="f">Depth (cm)<input name="thickness" inputmode="decimal" value="5"></label>
+        <label class="f">Spare (%)<input name="waste" inputmode="decimal" value="5"></label>
+      </div>
+      <fieldset><legend>How you buy it</legend><div class="chips">
+        <label><input type="radio" name="mode" value="bags" checked> Bags</label>
+        <label><input type="radio" name="mode" value="readymix"> Ready-mix</label>
+      </div></fieldset>
+      <div data-show="mode=bags">
+        <div class="row">
+          <label class="f">Bag weight (kg)<input name="bagWeight" inputmode="decimal" value="25"></label>
+          <label class="f">Work out by<select name="yieldMode">
+            <option value="density">Density</option>
+            <option value="bag">Bag yield</option>
+          </select></label>
+          <div data-show="yieldMode=density"><label class="f">Density (kg/m³)<input name="density" inputmode="decimal" value="2000"></label></div>
+          <div data-show="yieldMode=bag"><label class="f">Litres per bag<input name="bagYield" inputmode="decimal" value="12.5"></label></div>
+        </div>
+      </div>
+      <div data-show="mode=readymix">
+        <div class="row"><label class="f">Ordered in steps of (m³)<input name="orderStep" inputmode="decimal" value="0.1"></label></div>
+      </div>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <section class="cta">
+      <h2>From the result to a quote for your customer</h2>
+      <p>The same calculators are in the Estimo app. Measure a room once and paint, tiles and screed all work from it. Add your rates and send the customer a clean PDF quote by email or WhatsApp before you leave the drive.</p>
+      <p>Quotes and calculators are free with no limit. Pro (calculator straight into the quote, your logo on the PDF) has a 7-day free trial.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/estimo-quotes-estimates/id6831534068"><small>Download on the</small><b>App Store</b></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.jgc.estimo"><small>Get it on</small><b>Google Play</b></a>
+      </div>
+    </section>
+
+    <h2>How it works</h2>
+    <ul><li>Volume = area × depth + spare (5% by default).</li><li>Bags by density: volume × mix density (2000 kg/m³ by default) ÷ bag weight. Or by yield, if the bag says how many litres it makes.</li><li>Ready-mix is ordered in steps (e.g. 0.1 m³), so the result is rounded up to a full step.</li></ul>
+
+    <h2>Questions</h2>
+    <h3>How many bags of screed for 20 m² at 50 mm?</h3><p>20 m² × 5 cm with 5% spare is 1.05 m³. At 2000 kg/m³ that&#x27;s 2100 kg, or 84 bags of 25 kg.</p><h3>How much concrete per m² at 100 mm?</h3><p>0.1 m³ for every m² (without spare). With 5% spare, 0.105 m³.</p><h3>Where do I find the density or yield?</h3><p>On the bag or the data sheet. If the maker gives the litres one bag makes, switch to yield.</p><h3>Ready-mix or bags?</h3><p>For bigger floors ready-mix usually pays off. Switch the mode and the calculator tells you how many m³ to order.</p>
+
+    <h2>More free calculators</h2>
+    <p class="others"><a href="../paint-calculator/">Paint calculator</a><a href="../tile-calculator/">Tile &amp; flooring calculator</a></p>
+  </main>
+  <footer>© 2026 JGCoders · <a href="../">Estimo app</a> · <a href="../privacy.html">Privacy</a></footer>
+  <script src="../calc/engine.js"></script>
+  <script src="../calc/ui.js"></script>
+</body>
+</html>

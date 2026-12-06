@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paint calculator – how much paint for a room? | Estimo</title>
+  <meta name="description" content="Free paint calculator. Enter the room size, doors, windows and coats and get the litres and the tins to buy (1, 2.5, 5, 10 L).">
+  <link rel="canonical" href="https://jgcoders.github.io/estimo/paint-calculator/">
+  <link rel="alternate" hreflang="en" href="https://jgcoders.github.io/estimo/paint-calculator/">
+  <link rel="alternate" hreflang="pl" href="https://jgcoders.github.io/estimo/kalkulator-farby/">
+  <meta property="og:title" content="Paint calculator – how much paint for a room? | Estimo">
+  <meta property="og:description" content="Free paint calculator. Enter the room size, doors, windows and coats and get the litres and the tins to buy (1, 2.5, 5, 10 L).">
+  <meta property="og:image" content="https://jgcoders.github.io/estimo/icon.png">
+  <meta property="og:url" content="https://jgcoders.github.io/estimo/paint-calculator/">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../calc/calc.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paint calculator", "url": "https://jgcoders.github.io/estimo/paint-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "inLanguage": "en"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much paint per m² of wall?", "acceptedAnswer": {"@type": "Answer", "text": "At a coverage of 10 m²/L, one coat takes about 0.1 L per m² and two coats about 0.2 L. Check the coverage on the tin, it varies."}}, {"@type": "Question", "name": "How much paint for a 5 × 4 m room?", "acceptedAnswer": {"@type": "Answer", "text": "With a 2.5 m ceiling height, one door (0.9 × 2 m) and one window (1.2 × 1.5 m) the walls are 41.4 m². Two coats at 10 m²/L with 10% spare is 9.11 L, so one 10 L tin."}}, {"@type": "Question", "name": "How many coats?", "acceptedAnswer": {"@type": "Answer", "text": "Usually two. A third is common when going from a dark colour to a light one. Change the coats in the calculator and the result updates straight away."}}, {"@type": "Question", "name": "Why add spare?", "acceptedAnswer": {"@type": "Answer", "text": "Spare covers touch-ups, thirsty surfaces and the paint left in the roller and tray. It's 10% by default and you can change it."}}]}</script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Estimo</a>
+    <a class="lang" href="../kalkulator-farby/" hreflang="pl">Polski</a>
+  </div></header>
+  <main>
+    <h1>Paint calculator: how much paint do I need?</h1>
+    <p class="lead">Enter the room size, take off the doors and windows, and the calculator works out the litres and picks the tins so you&#x27;re left with as little as possible.</p>
+
+    <form id="calc" class="card" data-calc="paint" autocomplete="off">
+      <div class="grid">
+        <label class="f">Length (m)<input name="roomLength" inputmode="decimal" value="5"></label>
+        <label class="f">Width (m)<input name="width" inputmode="decimal" value="4"></label>
+        <label class="f">Height (m)<input name="height" inputmode="decimal" value="2.5"></label>
+      </div>
+      <div class="row">
+        <label class="f">Doors<input name="doors" inputmode="decimal" value="1"></label>
+        <label class="f">Door width (m)<input name="doorW" inputmode="decimal" value="0.9"></label>
+        <label class="f">Door height (m)<input name="doorH" inputmode="decimal" value="2"></label>
+      </div>
+      <div class="row">
+        <label class="f">Windows<input name="windows" inputmode="decimal" value="1"></label>
+        <label class="f">Window width (m)<input name="winW" inputmode="decimal" value="1.2"></label>
+        <label class="f">Window height (m)<input name="winH" inputmode="decimal" value="1.5"></label>
+      </div>
+      <fieldset><legend>Surfaces</legend><div class="chips">
+        <label><input type="checkbox" name="walls" checked> Walls</label>
+        <label><input type="checkbox" name="ceiling"> Ceiling</label>
+      </div></fieldset>
+      <div class="row">
+        <label class="f">Coats<input name="coats" inputmode="decimal" value="2"></label>
+        <label class="f">Coverage (m²/L)<input name="coverage" inputmode="decimal" value="10"></label>
+        <label class="f">Spare (%)<input name="waste" inputmode="decimal" value="10"></label>
+      </div>
+      <fieldset><legend>Tin sizes on sale</legend><div class="chips"><label><input type="checkbox" name="can" value="0.75"> 0.75 L</label><label><input type="checkbox" name="can" value="1" checked> 1 L</label><label><input type="checkbox" name="can" value="2.5" checked> 2.5 L</label><label><input type="checkbox" name="can" value="3"> 3 L</label><label><input type="checkbox" name="can" value="5" checked> 5 L</label><label><input type="checkbox" name="can" value="10" checked> 10 L</label><label><input type="checkbox" name="can" value="15"> 15 L</label></div></fieldset>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <section class="cta">
+      <h2>From the result to a quote for your customer</h2>
+      <p>The same calculators are in the Estimo app. Measure a room once and paint, tiles and screed all work from it. Add your rates and send the customer a clean PDF quote by email or WhatsApp before you leave the drive.</p>
+      <p>Quotes and calculators are free with no limit. Pro (calculator straight into the quote, your logo on the PDF) has a 7-day free trial.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/estimo-quotes-estimates/id6831534068"><small>Download on the</small><b>App Store</b></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.jgc.estimo"><small>Get it on</small><b>Google Play</b></a>
+      </div>
+    </section>
+
+    <h2>How it works</h2>
+    <ul><li>Wall area = 2 × (length + width) × height, minus doors and windows. Ceiling = length × width.</li><li>Litres = area × coats ÷ coverage (m² per litre, printed on the tin) + spare.</li><li>Tins are picked for the least paint left over, without buying several small tins instead of one big one. For 8.4 L you get one 10 L tin, not 5 + 2.5 + 1.</li></ul>
+
+    <h2>Questions</h2>
+    <h3>How much paint per m² of wall?</h3><p>At a coverage of 10 m²/L, one coat takes about 0.1 L per m² and two coats about 0.2 L. Check the coverage on the tin, it varies.</p><h3>How much paint for a 5 × 4 m room?</h3><p>With a 2.5 m ceiling height, one door (0.9 × 2 m) and one window (1.2 × 1.5 m) the walls are 41.4 m². Two coats at 10 m²/L with 10% spare is 9.11 L, so one 10 L tin.</p><h3>How many coats?</h3><p>Usually two. A third is common when going from a dark colour to a light one. Change the coats in the calculator and the result updates straight away.</p><h3>Why add spare?</h3><p>Spare covers touch-ups, thirsty surfaces and the paint left in the roller and tray. It&#x27;s 10% by default and you can change it.</p>
+
+    <h2>More free calculators</h2>
+    <p class="others"><a href="../tile-calculator/">Tile &amp; flooring calculator</a><a href="../screed-calculator/">Screed &amp; concrete calculator</a></p>
+  </main>
+  <footer>© 2026 JGCoders · <a href="../">Estimo app</a> · <a href="../privacy.html">Privacy</a></footer>
+  <script src="../calc/engine.js"></script>
+  <script src="../calc/ui.js"></script>
+</body>
+</html>

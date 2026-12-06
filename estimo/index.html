@@ -64,6 +64,13 @@
       <li data-pl="Śledź każdą wycenę: szkic, wysłana, zaakceptowana, odrzucona.">Track every quote: draft, sent, accepted or declined.</li>
     </ul>
 
+    <h2 data-pl="Darmowe kalkulatory online">Free online calculators</h2>
+    <ul class="features">
+      <li><a href="paint-calculator/" data-pl-href="kalkulator-farby/" data-pl="Kalkulator farby: ile farby na pokój">Paint calculator: how much paint for a room</a></li>
+      <li><a href="tile-calculator/" data-pl-href="kalkulator-plytek/" data-pl="Kalkulator płytek i paneli">Tile &amp; flooring calculator</a></li>
+      <li><a href="screed-calculator/" data-pl-href="kalkulator-wylewki/" data-pl="Kalkulator wylewki i betonu">Screed &amp; concrete calculator</a></li>
+    </ul>
+
     <h2>Support</h2>
     <p>Questions, a bug, or an idea? Email <a href="mailto:jgcmobileapps@gmail.com">jgcmobileapps@gmail.com</a> and we'll reply within two working days.</p>
 
@@ -82,6 +89,7 @@
       if (!pl) return;
       document.documentElement.lang = 'pl';
       document.querySelectorAll('[data-pl]').forEach(function (el) { el.textContent = el.getAttribute('data-pl'); });
+      document.querySelectorAll('[data-pl-href]').forEach(function (el) { el.setAttribute('href', el.getAttribute('data-pl-href')); });
     })();
   </script>
 </body>

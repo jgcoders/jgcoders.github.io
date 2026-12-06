@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tile calculator – how many tiles do I need? | Estimo</title>
+  <meta name="description" content="Free tile and flooring calculator. Enter the area, tile size, joint and pattern (straight, diagonal, herringbone). Get tiles and full boxes to buy.">
+  <link rel="canonical" href="https://jgcoders.github.io/estimo/tile-calculator/">
+  <link rel="alternate" hreflang="en" href="https://jgcoders.github.io/estimo/tile-calculator/">
+  <link rel="alternate" hreflang="pl" href="https://jgcoders.github.io/estimo/kalkulator-plytek/">
+  <meta property="og:title" content="Tile calculator – how many tiles do I need? | Estimo">
+  <meta property="og:description" content="Free tile and flooring calculator. Enter the area, tile size, joint and pattern (straight, diagonal, herringbone). Get tiles and full boxes to buy.">
+  <meta property="og:image" content="https://jgcoders.github.io/estimo/icon.png">
+  <meta property="og:url" content="https://jgcoders.github.io/estimo/tile-calculator/">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../calc/calc.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tile & flooring calculator", "url": "https://jgcoders.github.io/estimo/tile-calculator/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "inLanguage": "en"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many 60 × 60 tiles for 10 m²?", "acceptedAnswer": {"@type": "Answer", "text": "With a 3 mm joint laid straight (10% waste) it's 31 tiles. In herringbone (20% waste) it's 34."}}, {"@type": "Question", "name": "How many more tiles for herringbone?", "acceptedAnswer": {"@type": "Answer", "text": "For 21.32 m² of 60 × 60 tiles with a 3 mm joint: straight 65 tiles, diagonal 68, herringbone 71. The difference is the cutting waste."}}, {"@type": "Question", "name": "How much waste should I allow?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 10% laid straight, 15% diagonal and 20% herringbone. Large formats and lots of corners need more."}}, {"@type": "Question", "name": "Does it work for laminate or wood flooring?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose flooring: it starts at 120 × 20 cm boards with no joint. Enter the m² per pack to get the packs to buy."}}]}</script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Estimo</a>
+    <a class="lang" href="../kalkulator-plytek/" hreflang="pl">Polski</a>
+  </div></header>
+  <main>
+    <h1>Tile calculator: how many tiles do I need?</h1>
+    <p class="lead">Enter the area or room size, the tile size and the joint. The calculator adds cutting waste for the pattern and works out the tiles and full boxes.</p>
+
+    <form id="calc" class="card" data-calc="tiles" autocomplete="off">
+      <div class="row" style="margin-top:0">
+        <label class="f">Material<select name="material">
+          <option value="tiles">Tiles</option>
+          <option value="panels">Flooring boards</option>
+        </select></label>
+        <label class="f">Pattern<select name="pattern">
+          <option value="straight">Straight</option>
+          <option value="diagonal">Diagonal</option>
+          <option value="herringbone">Herringbone</option>
+        </select></label>
+      </div>
+      
+      <fieldset><div class="chips">
+        <label><input type="radio" name="areaMode" value="room" checked> From the room size</label>
+        <label><input type="radio" name="areaMode" value="manual"> I know the area</label>
+      </div></fieldset>
+      <div class="grid" style="margin-top:12px" data-show="areaMode=room">
+        <label class="f">Length (m)<input name="roomLength" inputmode="decimal" value="5"></label>
+        <label class="f">Width (m)<input name="width" inputmode="decimal" value="4"></label>
+      </div>
+      <div class="grid" style="margin-top:12px" data-show="areaMode=manual">
+        <label class="f">Area (m²)<input name="area" inputmode="decimal" value="20"></label>
+      </div>
+      <div class="row">
+        <label class="f">Tile length (cm)<input name="tileLength" inputmode="decimal" value="60"></label>
+        <label class="f">Tile width (cm)<input name="tileWidth" inputmode="decimal" value="60"></label>
+        <div data-show="material=tiles"><label class="f">Joint (mm)<input name="joint" inputmode="decimal" value="3"></label></div>
+      </div>
+      <div class="row">
+        <label class="f">Spare (%)<input name="waste" inputmode="decimal" value="10"></label>
+        <label class="f">m² per box (optional)<input name="boxArea" inputmode="decimal" value="" placeholder="1.44"></label>
+      </div>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <section class="cta">
+      <h2>From the result to a quote for your customer</h2>
+      <p>The same calculators are in the Estimo app. Measure a room once and paint, tiles and screed all work from it. Add your rates and send the customer a clean PDF quote by email or WhatsApp before you leave the drive.</p>
+      <p>Quotes and calculators are free with no limit. Pro (calculator straight into the quote, your logo on the PDF) has a 7-day free trial.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/estimo-quotes-estimates/id6831534068"><small>Download on the</small><b>App Store</b></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.jgc.estimo"><small>Get it on</small><b>Google Play</b></a>
+      </div>
+    </section>
+
+    <h2>How it works</h2>
+    <ul><li>Each tile takes its own face plus one joint: (length + joint) × (width + joint).</li><li>Tiles = area + cutting waste ÷ one tile with its joint, rounded up.</li><li>Waste depends on the pattern: straight 10%, diagonal 15%, herringbone 20%. Enter the m² per box and you get full boxes.</li></ul>
+
+    <h2>Questions</h2>
+    <h3>How many 60 × 60 tiles for 10 m²?</h3><p>With a 3 mm joint laid straight (10% waste) it&#x27;s 31 tiles. In herringbone (20% waste) it&#x27;s 34.</p><h3>How many more tiles for herringbone?</h3><p>For 21.32 m² of 60 × 60 tiles with a 3 mm joint: straight 65 tiles, diagonal 68, herringbone 71. The difference is the cutting waste.</p><h3>How much waste should I allow?</h3><p>Typically 10% laid straight, 15% diagonal and 20% herringbone. Large formats and lots of corners need more.</p><h3>Does it work for laminate or wood flooring?</h3><p>Yes. Choose flooring: it starts at 120 × 20 cm boards with no joint. Enter the m² per pack to get the packs to buy.</p>
+
+    <h2>More free calculators</h2>
+    <p class="others"><a href="../paint-calculator/">Paint calculator</a><a href="../screed-calculator/">Screed &amp; concrete calculator</a></p>
+  </main>
+  <footer>© 2026 JGCoders · <a href="../">Estimo app</a> · <a href="../privacy.html">Privacy</a></footer>
+  <script src="../calc/engine.js"></script>
+  <script src="../calc/ui.js"></script>
+</body>
+</html>

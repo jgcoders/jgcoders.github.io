@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator płytek i paneli – ile płytek na m²? | Estimo</title>
+  <meta name="description" content="Darmowy kalkulator płytek i paneli. Podaj metraż, format płytki, fugę i układ (prosto, skos, jodełka). Wynik w sztukach i pełnych opakowaniach.">
+  <link rel="canonical" href="https://jgcoders.github.io/estimo/kalkulator-plytek/">
+  <link rel="alternate" hreflang="pl" href="https://jgcoders.github.io/estimo/kalkulator-plytek/">
+  <link rel="alternate" hreflang="en" href="https://jgcoders.github.io/estimo/tile-calculator/">
+  <meta property="og:title" content="Kalkulator płytek i paneli – ile płytek na m²? | Estimo">
+  <meta property="og:description" content="Darmowy kalkulator płytek i paneli. Podaj metraż, format płytki, fugę i układ (prosto, skos, jodełka). Wynik w sztukach i pełnych opakowaniach.">
+  <meta property="og:image" content="https://jgcoders.github.io/estimo/icon.png">
+  <meta property="og:url" content="https://jgcoders.github.io/estimo/kalkulator-plytek/">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../calc/calc.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kalkulator płytek i paneli", "url": "https://jgcoders.github.io/estimo/kalkulator-plytek/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}, "inLanguage": "pl"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ile płytek 60 × 60 na 10 m²?", "acceptedAnswer": {"@type": "Answer", "text": "Z fugą 3 mm i układem prostym (10% zapasu) wychodzi 31 płytek. W jodełkę (20% zapasu) 34 płytki."}}, {"@type": "Question", "name": "O ile więcej płytek na jodełkę?", "acceptedAnswer": {"@type": "Answer", "text": "Na 21,32 m² płytek 60 × 60 z fugą 3 mm: prosto 65 sztuk, po skosie 68, w jodełkę 71. Różnica to zapas na docinki."}}, {"@type": "Question", "name": "Ile zapasu na płytki?", "acceptedAnswer": {"@type": "Answer", "text": "Typowo 10% przy układzie prostym, 15% po skosie i 20% w jodełkę. Przy dużych formatach i wielu narożnikach warto dać więcej."}}, {"@type": "Question", "name": "Czy kalkulator liczy panele?", "acceptedAnswer": {"@type": "Answer", "text": "Tak. Wybierz panele: domyślnie 120 × 20 cm bez fugi. Wpisz metraż z opakowania, a dostaniesz liczbę paczek."}}]}</script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Estimo</a>
+    <a class="lang" href="../tile-calculator/" hreflang="en">English</a>
+  </div></header>
+  <main>
+    <h1>Kalkulator płytek: ile płytek na podłogę?</h1>
+    <p class="lead">Podaj metraż albo wymiary pokoju, format płytki i fugę. Kalkulator doliczy zapas na docinki według układu i policzy sztuki oraz pełne opakowania.</p>
+
+    <form id="calc" class="card" data-calc="tiles" autocomplete="off">
+      <div class="row" style="margin-top:0">
+        <label class="f">Materiał<select name="material">
+          <option value="tiles">Płytki</option>
+          <option value="panels">Panele</option>
+        </select></label>
+        <label class="f">Układ<select name="pattern">
+          <option value="straight">Prosto</option>
+          <option value="diagonal">Po skosie</option>
+          <option value="herringbone">Jodełka</option>
+        </select></label>
+      </div>
+      
+      <fieldset><div class="chips">
+        <label><input type="radio" name="areaMode" value="room" checked> Z wymiarów pokoju</label>
+        <label><input type="radio" name="areaMode" value="manual"> Znam metraż</label>
+      </div></fieldset>
+      <div class="grid" style="margin-top:12px" data-show="areaMode=room">
+        <label class="f">Długość (m)<input name="roomLength" inputmode="decimal" value="5"></label>
+        <label class="f">Szerokość (m)<input name="width" inputmode="decimal" value="4"></label>
+      </div>
+      <div class="grid" style="margin-top:12px" data-show="areaMode=manual">
+        <label class="f">Powierzchnia (m²)<input name="area" inputmode="decimal" value="20"></label>
+      </div>
+      <div class="row">
+        <label class="f">Długość płytki (cm)<input name="tileLength" inputmode="decimal" value="60"></label>
+        <label class="f">Szerokość płytki (cm)<input name="tileWidth" inputmode="decimal" value="60"></label>
+        <div data-show="material=tiles"><label class="f">Fuga (mm)<input name="joint" inputmode="decimal" value="3"></label></div>
+      </div>
+      <div class="row">
+        <label class="f">Zapas (%)<input name="waste" inputmode="decimal" value="10"></label>
+        <label class="f">m² w opakowaniu (opcjonalnie)<input name="boxArea" inputmode="decimal" value="" placeholder="1,44"></label>
+      </div>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <section class="cta">
+      <h2>Z wyniku do wyceny dla klienta</h2>
+      <p>Te same kalkulatory są w aplikacji Estimo. Mierzysz pokój raz, a farba, płytki i wylewka liczą się z tych samych wymiarów. Dodajesz swoje stawki i wysyłasz klientowi czytelną wycenę w PDF mailem albo WhatsAppem, zanim odjedziesz spod domu.</p>
+      <p>Wyceny i kalkulatory są za darmo, bez limitu. Pro (wynik kalkulatora prosto do wyceny, Twoje logo na PDF) ma 7 dni za darmo.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/estimo-quotes-estimates/id6831534068"><small>Pobierz z</small><b>App Store</b></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.jgc.estimo"><small>Pobierz z</small><b>Google Play</b></a>
+      </div>
+    </section>
+
+    <h2>Jak liczymy</h2>
+    <ul><li>Każda płytka zajmuje swoją powierzchnię plus fugę: (długość + fuga) × (szerokość + fuga).</li><li>Sztuki = metraż + zapas na docinki ÷ powierzchnia jednej płytki z fugą, zaokrąglone w górę.</li><li>Zapas zależy od układu: prosto 10%, po skosie 15%, jodełka 20%. Podaj, ile m² jest w opakowaniu, a policzymy pełne paczki.</li></ul>
+
+    <h2>Pytania</h2>
+    <h3>Ile płytek 60 × 60 na 10 m²?</h3><p>Z fugą 3 mm i układem prostym (10% zapasu) wychodzi 31 płytek. W jodełkę (20% zapasu) 34 płytki.</p><h3>O ile więcej płytek na jodełkę?</h3><p>Na 21,32 m² płytek 60 × 60 z fugą 3 mm: prosto 65 sztuk, po skosie 68, w jodełkę 71. Różnica to zapas na docinki.</p><h3>Ile zapasu na płytki?</h3><p>Typowo 10% przy układzie prostym, 15% po skosie i 20% w jodełkę. Przy dużych formatach i wielu narożnikach warto dać więcej.</p><h3>Czy kalkulator liczy panele?</h3><p>Tak. Wybierz panele: domyślnie 120 × 20 cm bez fugi. Wpisz metraż z opakowania, a dostaniesz liczbę paczek.</p>
+
+    <h2>Inne darmowe kalkulatory</h2>
+    <p class="others"><a href="../kalkulator-farby/">Kalkulator farby</a><a href="../kalkulator-wylewki/">Kalkulator wylewki i betonu</a></p>
+  </main>
+  <footer>© 2026 JGCoders · <a href="../">Aplikacja Estimo</a> · <a href="../privacy.html">Privacy</a></footer>
+  <script src="../calc/engine.js"></script>
+  <script src="../calc/ui.js"></script>
+</body>
+</html>

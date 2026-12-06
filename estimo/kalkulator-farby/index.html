@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator farby – ile farby na pokój? | Estimo</title>
+  <meta name="description" content="Darmowy kalkulator farby. Podaj wymiary pokoju, drzwi, okna i liczbę warstw, a dostaniesz litry i puszki do kupienia (1; 2,5; 5; 10 l).">
+  <link rel="canonical" href="https://jgcoders.github.io/estimo/kalkulator-farby/">
+  <link rel="alternate" hreflang="pl" href="https://jgcoders.github.io/estimo/kalkulator-farby/">
+  <link rel="alternate" hreflang="en" href="https://jgcoders.github.io/estimo/paint-calculator/">
+  <meta property="og:title" content="Kalkulator farby – ile farby na pokój? | Estimo">
+  <meta property="og:description" content="Darmowy kalkulator farby. Podaj wymiary pokoju, drzwi, okna i liczbę warstw, a dostaniesz litry i puszki do kupienia (1; 2,5; 5; 10 l).">
+  <meta property="og:image" content="https://jgcoders.github.io/estimo/icon.png">
+  <meta property="og:url" content="https://jgcoders.github.io/estimo/kalkulator-farby/">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../calc/calc.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kalkulator farby", "url": "https://jgcoders.github.io/estimo/kalkulator-farby/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}, "inLanguage": "pl"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ile farby na 1 m² ściany?", "acceptedAnswer": {"@type": "Answer", "text": "Przy wydajności 10 m²/l jedna warstwa to ok. 0,1 l na m², dwie warstwy ok. 0,2 l. Wydajność sprawdź na puszce, bo bywa różna."}}, {"@type": "Question", "name": "Ile farby na pokój 5 × 4 m?", "acceptedAnswer": {"@type": "Answer", "text": "Przy wysokości 2,5 m, jednych drzwiach (0,9 × 2 m) i jednym oknie (1,2 × 1,5 m) ściany mają 41,4 m². Dwie warstwy farby o wydajności 10 m²/l z 10% zapasu to 9,11 l, czyli jedna puszka 10 l."}}, {"@type": "Question", "name": "Ile warstw malować?", "acceptedAnswer": {"@type": "Answer", "text": "Zwykle dwie. Trzecią dokłada się np. przy zmianie ciemnego koloru na jasny. Zmień liczbę warstw w kalkulatorze, a wynik przeliczy się od razu."}}, {"@type": "Question", "name": "Po co zapas?", "acceptedAnswer": {"@type": "Answer", "text": "Zapas pokrywa poprawki, chłonne podłoże i farbę, która zostaje na wałku i w kuwecie. Domyślnie 10%, możesz go zmienić."}}]}</script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Estimo</a>
+    <a class="lang" href="../paint-calculator/" hreflang="en">English</a>
+  </div></header>
+  <main>
+    <h1>Kalkulator farby: ile farby na pokój?</h1>
+    <p class="lead">Wpisz wymiary pokoju, odejmij drzwi i okna, a kalkulator policzy litry i dobierze puszki tak, żeby zostało jak najmniej farby.</p>
+
+    <form id="calc" class="card" data-calc="paint" autocomplete="off">
+      <div class="grid">
+        <label class="f">Długość (m)<input name="roomLength" inputmode="decimal" value="5"></label>
+        <label class="f">Szerokość (m)<input name="width" inputmode="decimal" value="4"></label>
+        <label class="f">Wysokość (m)<input name="height" inputmode="decimal" value="2,5"></label>
+      </div>
+      <div class="row">
+        <label class="f">Drzwi (szt.)<input name="doors" inputmode="decimal" value="1"></label>
+        <label class="f">Szer. drzwi (m)<input name="doorW" inputmode="decimal" value="0,9"></label>
+        <label class="f">Wys. drzwi (m)<input name="doorH" inputmode="decimal" value="2"></label>
+      </div>
+      <div class="row">
+        <label class="f">Okna (szt.)<input name="windows" inputmode="decimal" value="1"></label>
+        <label class="f">Szer. okna (m)<input name="winW" inputmode="decimal" value="1,2"></label>
+        <label class="f">Wys. okna (m)<input name="winH" inputmode="decimal" value="1,5"></label>
+      </div>
+      <fieldset><legend>Co malujesz</legend><div class="chips">
+        <label><input type="checkbox" name="walls" checked> Ściany</label>
+        <label><input type="checkbox" name="ceiling"> Sufit</label>
+      </div></fieldset>
+      <div class="row">
+        <label class="f">Warstwy<input name="coats" inputmode="decimal" value="2"></label>
+        <label class="f">Wydajność (m²/l)<input name="coverage" inputmode="decimal" value="10"></label>
+        <label class="f">Zapas (%)<input name="waste" inputmode="decimal" value="10"></label>
+      </div>
+      <fieldset><legend>Dostępne puszki</legend><div class="chips"><label><input type="checkbox" name="can" value="0.75"> 0,75 l</label><label><input type="checkbox" name="can" value="1" checked> 1 l</label><label><input type="checkbox" name="can" value="2.5" checked> 2,5 l</label><label><input type="checkbox" name="can" value="3"> 3 l</label><label><input type="checkbox" name="can" value="5" checked> 5 l</label><label><input type="checkbox" name="can" value="10" checked> 10 l</label><label><input type="checkbox" name="can" value="15"> 15 l</label></div></fieldset>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <section class="cta">
+      <h2>Z wyniku do wyceny dla klienta</h2>
+      <p>Te same kalkulatory są w aplikacji Estimo. Mierzysz pokój raz, a farba, płytki i wylewka liczą się z tych samych wymiarów. Dodajesz swoje stawki i wysyłasz klientowi czytelną wycenę w PDF mailem albo WhatsAppem, zanim odjedziesz spod domu.</p>
+      <p>Wyceny i kalkulatory są za darmo, bez limitu. Pro (wynik kalkulatora prosto do wyceny, Twoje logo na PDF) ma 7 dni za darmo.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/estimo-quotes-estimates/id6831534068"><small>Pobierz z</small><b>App Store</b></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.jgc.estimo"><small>Pobierz z</small><b>Google Play</b></a>
+      </div>
+    </section>
+
+    <h2>Jak liczymy</h2>
+    <ul><li>Powierzchnia ścian = 2 × (długość + szerokość) × wysokość, minus drzwi i okna. Sufit = długość × szerokość.</li><li>Litry = powierzchnia × liczba warstw ÷ wydajność farby (m² z litra, jest na puszce) + zapas.</li><li>Puszki dobieramy tak, żeby zostało jak najmniej farby, ale bez kupowania kilku małych zamiast jednej dużej. Na 8,4 l weźmiesz jedną puszkę 10 l, a nie 5 + 2,5 + 1.</li></ul>
+
+    <h2>Pytania</h2>
+    <h3>Ile farby na 1 m² ściany?</h3><p>Przy wydajności 10 m²/l jedna warstwa to ok. 0,1 l na m², dwie warstwy ok. 0,2 l. Wydajność sprawdź na puszce, bo bywa różna.</p><h3>Ile farby na pokój 5 × 4 m?</h3><p>Przy wysokości 2,5 m, jednych drzwiach (0,9 × 2 m) i jednym oknie (1,2 × 1,5 m) ściany mają 41,4 m². Dwie warstwy farby o wydajności 10 m²/l z 10% zapasu to 9,11 l, czyli jedna puszka 10 l.</p><h3>Ile warstw malować?</h3><p>Zwykle dwie. Trzecią dokłada się np. przy zmianie ciemnego koloru na jasny. Zmień liczbę warstw w kalkulatorze, a wynik przeliczy się od razu.</p><h3>Po co zapas?</h3><p>Zapas pokrywa poprawki, chłonne podłoże i farbę, która zostaje na wałku i w kuwecie. Domyślnie 10%, możesz go zmienić.</p>
+
+    <h2>Inne darmowe kalkulatory</h2>
+    <p class="others"><a href="../kalkulator-plytek/">Kalkulator płytek i paneli</a><a href="../kalkulator-wylewki/">Kalkulator wylewki i betonu</a></p>
+  </main>
+  <footer>© 2026 JGCoders · <a href="../">Aplikacja Estimo</a> · <a href="../privacy.html">Privacy</a></footer>
+  <script src="../calc/engine.js"></script>
+  <script src="../calc/ui.js"></script>
+</body>
+</html>

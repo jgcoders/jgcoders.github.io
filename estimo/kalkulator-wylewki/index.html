@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator wylewki i betonu – ile worków? | Estimo</title>
+  <meta name="description" content="Darmowy kalkulator wylewki i betonu. Podaj metraż i grubość, a policzymy m³, kilogramy i worki (np. 25 kg) albo ile betonu towarowego zamówić.">
+  <link rel="canonical" href="https://jgcoders.github.io/estimo/kalkulator-wylewki/">
+  <link rel="alternate" hreflang="pl" href="https://jgcoders.github.io/estimo/kalkulator-wylewki/">
+  <link rel="alternate" hreflang="en" href="https://jgcoders.github.io/estimo/screed-calculator/">
+  <meta property="og:title" content="Kalkulator wylewki i betonu – ile worków? | Estimo">
+  <meta property="og:description" content="Darmowy kalkulator wylewki i betonu. Podaj metraż i grubość, a policzymy m³, kilogramy i worki (np. 25 kg) albo ile betonu towarowego zamówić.">
+  <meta property="og:image" content="https://jgcoders.github.io/estimo/icon.png">
+  <meta property="og:url" content="https://jgcoders.github.io/estimo/kalkulator-wylewki/">
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../calc/calc.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Kalkulator wylewki i betonu", "url": "https://jgcoders.github.io/estimo/kalkulator-wylewki/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}, "inLanguage": "pl"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ile worków wylewki na 20 m² przy 5 cm?", "acceptedAnswer": {"@type": "Answer", "text": "20 m² × 5 cm z 5% zapasu to 1,05 m³. Przy gęstości 2000 kg/m³ to 2100 kg, czyli 84 worki po 25 kg."}}, {"@type": "Question", "name": "Ile betonu na 1 m² przy 10 cm?", "acceptedAnswer": {"@type": "Answer", "text": "0,1 m³ na każdy m² (bez zapasu). Przy 5% zapasu 0,105 m³."}}, {"@type": "Question", "name": "Skąd wziąć gęstość lub wydajność?", "acceptedAnswer": {"@type": "Answer", "text": "Z worka lub karty technicznej. Jeśli producent podaje, ile litrów zaprawy daje worek, wybierz liczenie z wydajności."}}, {"@type": "Question", "name": "Beton towarowy czy worki?", "acceptedAnswer": {"@type": "Answer", "text": "Przy większych powierzchniach zwykle opłaca się beton towarowy. Przełącz tryb, a kalkulator poda, ile m³ zamówić."}}]}</script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../"><img src="../icon.png" alt="">Estimo</a>
+    <a class="lang" href="../screed-calculator/" hreflang="en">English</a>
+  </div></header>
+  <main>
+    <h1>Kalkulator wylewki: ile worków na podłogę?</h1>
+    <p class="lead">Podaj metraż i grubość wylewki. Kalkulator policzy objętość z zapasem i powie, ile worków kupić albo ile m³ betonu towarowego zamówić.</p>
+
+    <form id="calc" class="card" data-calc="screed" autocomplete="off">
+      
+      <fieldset><div class="chips">
+        <label><input type="radio" name="areaMode" value="room" checked> Z wymiarów pokoju</label>
+        <label><input type="radio" name="areaMode" value="manual"> Znam metraż</label>
+      </div></fieldset>
+      <div class="grid" style="margin-top:12px" data-show="areaMode=room">
+        <label class="f">Długość (m)<input name="roomLength" inputmode="decimal" value="5"></label>
+        <label class="f">Szerokość (m)<input name="width" inputmode="decimal" value="4"></label>
+      </div>
+      <div class="grid" style="margin-top:12px" data-show="areaMode=manual">
+        <label class="f">Powierzchnia (m²)<input name="area" inputmode="decimal" value="20"></label>
+      </div>
+      <div class="row">
+        <label class="f">Grubość (cm)<input name="thickness" inputmode="decimal" value="5"></label>
+        <label class="f">Zapas (%)<input name="waste" inputmode="decimal" value="5"></label>
+      </div>
+      <fieldset><legend>Jak kupujesz</legend><div class="chips">
+        <label><input type="radio" name="mode" value="bags" checked> Worki</label>
+        <label><input type="radio" name="mode" value="readymix"> Beton towarowy</label>
+      </div></fieldset>
+      <div data-show="mode=bags">
+        <div class="row">
+          <label class="f">Waga worka (kg)<input name="bagWeight" inputmode="decimal" value="25"></label>
+          <label class="f">Liczenie<select name="yieldMode">
+            <option value="density">Gęstość</option>
+            <option value="bag">Wydajność</option>
+          </select></label>
+          <div data-show="yieldMode=density"><label class="f">Gęstość (kg/m³)<input name="density" inputmode="decimal" value="2000"></label></div>
+          <div data-show="yieldMode=bag"><label class="f">Litrów z worka<input name="bagYield" inputmode="decimal" value="12,5"></label></div>
+        </div>
+      </div>
+      <div data-show="mode=readymix">
+        <div class="row"><label class="f">Zamawiane co (m³)<input name="orderStep" inputmode="decimal" value="0,1"></label></div>
+      </div>
+    </form>
+    <div id="result" class="result" aria-live="polite"></div>
+
+    <section class="cta">
+      <h2>Z wyniku do wyceny dla klienta</h2>
+      <p>Te same kalkulatory są w aplikacji Estimo. Mierzysz pokój raz, a farba, płytki i wylewka liczą się z tych samych wymiarów. Dodajesz swoje stawki i wysyłasz klientowi czytelną wycenę w PDF mailem albo WhatsAppem, zanim odjedziesz spod domu.</p>
+      <p>Wyceny i kalkulatory są za darmo, bez limitu. Pro (wynik kalkulatora prosto do wyceny, Twoje logo na PDF) ma 7 dni za darmo.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/estimo-quotes-estimates/id6831534068"><small>Pobierz z</small><b>App Store</b></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.jgc.estimo"><small>Pobierz z</small><b>Google Play</b></a>
+      </div>
+    </section>
+
+    <h2>Jak liczymy</h2>
+    <ul><li>Objętość = powierzchnia × grubość + zapas (domyślnie 5%).</li><li>Worki z gęstości: objętość × gęstość mieszanki (domyślnie 2000 kg/m³) ÷ waga worka. Albo z wydajności worka, jeśli producent podaje litry.</li><li>Beton towarowy zamawia się w krokach (np. co 0,1 m³), więc wynik zaokrąglamy w górę do pełnego kroku.</li></ul>
+
+    <h2>Pytania</h2>
+    <h3>Ile worków wylewki na 20 m² przy 5 cm?</h3><p>20 m² × 5 cm z 5% zapasu to 1,05 m³. Przy gęstości 2000 kg/m³ to 2100 kg, czyli 84 worki po 25 kg.</p><h3>Ile betonu na 1 m² przy 10 cm?</h3><p>0,1 m³ na każdy m² (bez zapasu). Przy 5% zapasu 0,105 m³.</p><h3>Skąd wziąć gęstość lub wydajność?</h3><p>Z worka lub karty technicznej. Jeśli producent podaje, ile litrów zaprawy daje worek, wybierz liczenie z wydajności.</p><h3>Beton towarowy czy worki?</h3><p>Przy większych powierzchniach zwykle opłaca się beton towarowy. Przełącz tryb, a kalkulator poda, ile m³ zamówić.</p>
+
+    <h2>Inne darmowe kalkulatory</h2>
+    <p class="others"><a href="../kalkulator-farby/">Kalkulator farby</a><a href="../kalkulator-plytek/">Kalkulator płytek i paneli</a></p>
+  </main>
+  <footer>© 2026 JGCoders · <a href="../">Aplikacja Estimo</a> · <a href="../privacy.html">Privacy</a></footer>
+  <script src="../calc/engine.js"></script>
+  <script src="../calc/ui.js"></script>
+</body>
+</html>
